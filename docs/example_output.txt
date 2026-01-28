@@ -1,0 +1,106 @@
+Example Output
+==============
+
+This file demonstrates what the output of the CMS Hospital Data Downloader looks like.
+
+Sample Console Output:
+-----------------------
+
+============================================================
+Starting CMS Hospital Data Download - 2024-01-15T10:30:00.123456
+============================================================
+Fetching datasets from https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items...
+Found 230 total datasets
+Found 74 datasets related to Hospitals theme
+
+Processing 74 datasets with 5 workers...
+Downloading: Hospital Compare - Overall Hospital Quality Star Rating
+Processing: Hospital Compare - Overall Hospital Quality Star Rating
+Successfully processed: Hospital Compare - Overall Hospital Quality Star Rating (4500 rows, 12 columns)
+Downloading: Hospital Compare - Hospital Consumer Assessment of Healthcare Providers and Systems
+Processing: Hospital Compare - Hospital Consumer Assessment of Healthcare Providers and Systems
+Successfully processed: Hospital Compare - Hospital Consumer Assessment of Healthcare Providers and Systems (3200 rows, 18 columns)
+...
+
+============================================================
+RUN SUMMARY
+============================================================
+Total datasets processed: 74
+Successfully updated: 15
+Skipped (not modified): 59
+Errors: 0
+Elapsed time: 125.45 seconds
+============================================================
+
+============================================================
+SAMPLE OUTPUT
+============================================================
+
+Dataset: Hospital Compare - Overall Hospital Quality Star Rating
+File: data/hospital_data/processed_hospital_quality_star_rating.csv
+
+First 10 column names (snake_case):
+  - facility_id
+  - facility_name
+  - address
+  - city
+  - state
+  - zip_code
+  - county_name
+  - phone_number
+  - hospital_overall_rating
+  - hospital_overall_rating_footnote
+  ... and 2 more columns
+
+Rows: 4500
+
+First 3 rows of processed CSV:
+   facility_id  facility_name  address  city  state  zip_code  county_name  phone_number  hospital_overall_rating  hospital_overall_rating_footnote  location  hospital_type
+0  10001        General Hospital  123 Main St  Anytown  AL  35001  County Name  (555) 123-4567  4  None  39.1234,-86.5678  Acute Care Hospitals
+1  10002        Community Hospital  456 Oak Ave  Somewhere  CA  90210  Another County  (555) 234-5678  5  None  34.5678,-118.1234  Acute Care Hospitals
+2  10003        Regional Medical  789 Pine Rd  Elsewhere  TX  75001  Yet Another  (555) 345-6789  3  None  32.9012,-96.7890  Acute Care Hospitals
+
+
+Sample Column Name Conversions:
+--------------------------------
+
+Original: "Patients' rating of the facility linear mean score"
+Converted: "patients_rating_of_the_facility_linear_mean_score"
+
+Original: "Hospital overall rating"
+Converted: "hospital_overall_rating"
+
+Original: "Facility ID"
+Converted: "facility_id"
+
+Original: "Phone Number"
+Converted: "phone_number"
+
+Original: "Hospital Type"
+Converted: "hospital_type"
+
+Original: "Mortality - Lower is Better"
+Converted: "mortality_lower_is_better"
+
+Original: "Safety of Care - Higher is Better"
+Converted: "safety_of_care_higher_is_better"
+
+
+Database Schema Examples:
+--------------------------
+
+download_metadata table:
+- dataset_id: "23ew-n7w9"
+- dataset_name: "Hospital Compare - Overall Hospital Quality Star Rating"
+- last_modified: "2024-01-10T00:00:00"
+- download_date: "2024-01-15T10:30:15.123456"
+- file_path: "data/hospital_data/processed_hospital_quality_star_rating.csv"
+- status: "success"
+
+run_history table:
+- run_id: 1
+- run_date: "2024-01-15T10:30:00.123456"
+- datasets_processed: 74
+- datasets_updated: 15
+- datasets_skipped: 59
+- status: "completed"

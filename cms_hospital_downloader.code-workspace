@@ -1,0 +1,26 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"python.defaultInterpreterPath": "python",
+		"python.linting.enabled": true,
+		"python.linting.pylintEnabled": false,
+		"python.linting.flake8Enabled": true,
+		"files.exclude": {
+			"**/__pycache__": true,
+			"**/*.pyc": true,
+			"**/hospital_data": true,
+			"**/*.db": true,
+			"**/data": true
+		},
+		"files.associations": {
+			"*.py": "python"
+		},
+		"python.analysis.extraPaths": [
+			"${workspaceFolder}/src"
+		]
+	}
+}
